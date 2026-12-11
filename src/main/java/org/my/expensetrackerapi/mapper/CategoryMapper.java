@@ -10,6 +10,7 @@ import org.my.expensetrackerapi.entity.Category;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface CategoryMapper {
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "records", ignore = true)
     @Mapping(target = "name", expression = "java(request.name().trim())")
     Category toEntity(CategoryRequest request);
 
