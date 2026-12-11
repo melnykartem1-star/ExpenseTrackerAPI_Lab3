@@ -1,0 +1,35 @@
+package org.my.expensetrackerapi.controller;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.my.expensetrackerapi.dto.account.AccountRequest;
+import org.my.expensetrackerapi.dto.account.AccountResponse;
+import org.my.expensetrackerapi.dto.account.DepositRequest;
+import org.my.expensetrackerapi.service.AccountService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/account")
+@RequiredArgsConstructor
+public class AccountController {
+    private final AccountService accountService;
+
+    @PostMapping
+    public ResponseEntity<AccountResponse> createAccount(@Valid @RequestBody AccountRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(accountService.createAccount(request));
+    }
+
+    @GetMapping("/{userId}")
+    public ResponseEntity<AccountResponse> getAccountByUserId(@PathVariable Long userId) {
+        return ResponseEntity.ok(accountService.getAccountByUserId(userId));
+    }
+
+    @PostMapping("/{userId}/deposit")
+    public ResponseEntity<AccountResponse> deposit(
+            @PathVariable Long userId,
+            @Valid @RequestBody DepositRequest request) {
+        return ResponseEntity.ok(accountService.deposit(userId, request));
+    }
+}
