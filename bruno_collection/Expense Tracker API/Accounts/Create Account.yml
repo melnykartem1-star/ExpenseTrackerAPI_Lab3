@@ -1,0 +1,23 @@
+info:
+  name: Create Account
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/account"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": 1,
+        "initial_balance": 100.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

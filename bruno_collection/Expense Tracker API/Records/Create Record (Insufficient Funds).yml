@@ -1,0 +1,24 @@
+info:
+  name: Create Record (Insufficient Funds)
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/record"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": 1,
+        "category_id": 1,
+        "amount": 99999.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
